@@ -155,9 +155,6 @@
   .swatch.p1 i{background:var(--p1);} .swatch.p2 i{background:var(--p2);}
   .swatch.p3 i{background:var(--p3);} .swatch.p4 i{background:var(--p4);}
   .swatch.p5 i{background:var(--p5);}
-  .swatch.idle i{
-    background: repeating-linear-gradient(45deg, var(--idle-a) 0 4px, var(--idle-b) 4px 8px);
-  }
 
   nav.sidebar{
     position:sticky;
@@ -343,8 +340,7 @@
   .seg.proc-p3{background:var(--p3);} .seg.proc-p4{background:var(--p4);}
   .seg.proc-p5{background:var(--p5);}
   .idle{
-    background: repeating-linear-gradient(45deg, var(--idle-a) 0 6px, var(--idle-b) 6px 12px);
-    border-right:1px solid var(--border);
+    background:transparent;
   }
   .gantt-ticks{
     display:flex;
@@ -410,7 +406,6 @@
       <span class="swatch p3"><i></i>P3</span>
       <span class="swatch p4"><i></i>P4</span>
       <span class="swatch p5"><i></i>P5</span>
-      <span class="swatch idle"><i></i>ocioso</span>
     </div>
   </header>
 
@@ -476,7 +471,7 @@
     </div>
     <div class="col-gantt">
       <h4>Diagrama de Gantt</h4>
-      <div class="gantt-scroll"><div class="gantt" style="min-width:286px"><div class="gantt-bars"><div class="seg proc-p1" style="flex:0 0 52px" title="P1 0–2"><span class="seg-label">P1</span></div><div class="idle" style="flex:0 0 78px" title="ocioso 2–5"><span class="seg-label">ocioso</span></div><div class="seg proc-p2" style="flex:0 0 78px" title="P2 5–8"><span class="seg-label">P2</span></div><div class="seg proc-p3" style="flex:0 0 26px" title="P3 8–9"><span class="seg-label">P3</span></div><div class="seg proc-p4" style="flex:0 0 52px" title="P4 9–11"><span class="seg-label">P4</span></div></div><div class="gantt-ticks"><div class="tick" style="flex:0 0 52px">0</div><div class="tick" style="flex:0 0 78px">2</div><div class="tick" style="flex:0 0 78px">5</div><div class="tick" style="flex:0 0 26px">8</div><div class="tick" style="flex:0 0 52px">9</div><div class="tick tick-end">11</div></div></div></div>
+      <div class="gantt-scroll"><div class="gantt" style="min-width:286px"><div class="gantt-bars"><div class="seg proc-p1" style="flex:0 0 52px" title="P1 0–2"><span class="seg-label">P1</span></div><div class="idle" style="flex:0 0 78px"></div><div class="seg proc-p2" style="flex:0 0 78px" title="P2 5–8"><span class="seg-label">P2</span></div><div class="seg proc-p3" style="flex:0 0 26px" title="P3 8–9"><span class="seg-label">P3</span></div><div class="seg proc-p4" style="flex:0 0 52px" title="P4 9–11"><span class="seg-label">P4</span></div></div><div class="gantt-ticks"><div class="tick" style="flex:0 0 52px">0</div><div class="tick" style="flex:0 0 78px">2</div><div class="tick" style="flex:0 0 78px">5</div><div class="tick" style="flex:0 0 26px">8</div><div class="tick" style="flex:0 0 52px">9</div><div class="tick tick-end">11</div></div></div></div>
     </div>
   </div>
 
@@ -685,7 +680,7 @@
     </div>
     <div class="col-gantt">
       <h4>Diagrama de Gantt</h4>
-      <div class="gantt-scroll"><div class="gantt" style="min-width:390px"><div class="gantt-bars"><div class="seg proc-p1" style="flex:0 0 52px" title="P1 0–2"><span class="seg-label">P1</span></div><div class="idle" style="flex:0 0 78px" title="ocioso 2–5"><span class="seg-label">ocioso</span></div><div class="seg proc-p3" style="flex:0 0 26px" title="P3 5–6"><span class="seg-label">P3</span></div><div class="seg proc-p4" style="flex:0 0 78px" title="P4 6–9"><span class="seg-label">P4</span></div><div class="seg proc-p5" style="flex:0 0 52px" title="P5 9–11"><span class="seg-label">P5</span></div><div class="seg proc-p2" style="flex:0 0 104px" title="P2 11–15"><span class="seg-label">P2</span></div></div><div class="gantt-ticks"><div class="tick" style="flex:0 0 52px">0</div><div class="tick" style="flex:0 0 78px">2</div><div class="tick" style="flex:0 0 26px">5</div><div class="tick" style="flex:0 0 78px">6</div><div class="tick" style="flex:0 0 52px">9</div><div class="tick" style="flex:0 0 104px">11</div><div class="tick tick-end">15</div></div></div></div>
+      <div class="gantt-scroll"><div class="gantt" style="min-width:390px"><div class="gantt-bars"><div class="seg proc-p1" style="flex:0 0 52px" title="P1 0–2"><span class="seg-label">P1</span></div><div class="idle" style="flex:0 0 78px"></div><div class="seg proc-p3" style="flex:0 0 26px" title="P3 5–6"><span class="seg-label">P3</span></div><div class="seg proc-p4" style="flex:0 0 78px" title="P4 6–9"><span class="seg-label">P4</span></div><div class="seg proc-p5" style="flex:0 0 52px" title="P5 9–11"><span class="seg-label">P5</span></div><div class="seg proc-p2" style="flex:0 0 104px" title="P2 11–15"><span class="seg-label">P2</span></div></div><div class="gantt-ticks"><div class="tick" style="flex:0 0 52px">0</div><div class="tick" style="flex:0 0 78px">2</div><div class="tick" style="flex:0 0 26px">5</div><div class="tick" style="flex:0 0 78px">6</div><div class="tick" style="flex:0 0 52px">9</div><div class="tick" style="flex:0 0 104px">11</div><div class="tick tick-end">15</div></div></div></div>
     </div>
   </div>
 
