@@ -183,6 +183,13 @@
     border:1px solid transparent;
   }
   .nav-link:hover{background:var(--surface-2); border-color:var(--border-soft);}
+  .nav-link-guide{
+    background:var(--accent-soft);
+    color:var(--accent-ink);
+    font-weight:600;
+    margin-bottom:14px;
+  }
+  .nav-link-guide:hover{border-color:var(--accent);}
   .nav-name{font-weight:500;}
   .nav-range{
     font-family:"IBM Plex Mono",monospace;
@@ -383,6 +390,146 @@
   }
   .stat-frac{color:var(--text-faint);}
 
+  /* ---------- Guia "Como conferir" ---------- */
+  .guide-section{
+    padding-bottom:30px;
+    border-bottom:1px solid var(--border);
+    margin-bottom:8px;
+  }
+  .guide-lede{
+    color:var(--text-dim);
+    max-width:70ch;
+    margin:14px 0 30px;
+    font-size:.94rem;
+  }
+  .formula-row{
+    display:flex;
+    flex-wrap:wrap;
+    gap:12px;
+    margin-top:16px;
+  }
+  .formula-card{
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:var(--radius);
+    box-shadow:var(--shadow);
+    padding:14px 18px;
+    display:flex;
+    flex-direction:column;
+    gap:6px;
+    flex:1 1 220px;
+  }
+  .formula-card-wide{flex-basis:100%;}
+  .formula-name{
+    font-size:.72rem;
+    text-transform:uppercase;
+    letter-spacing:.07em;
+    color:var(--text-faint);
+    font-family:"IBM Plex Mono",monospace;
+  }
+  .formula-expr{
+    font-size:1.05rem;
+    font-weight:600;
+    color:var(--accent-ink);
+  }
+
+  .guide-subheading{
+    font-size:1.1rem;
+    margin:0 0 16px;
+    padding-top:6px;
+  }
+  .guide-algo-list{
+    display:flex;
+    flex-direction:column;
+    gap:16px;
+  }
+  .guide-algo{
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:var(--radius);
+    box-shadow:var(--shadow);
+    padding:20px 22px 22px;
+    scroll-margin-top:16px;
+  }
+  .guide-algo-head{
+    display:flex;
+    align-items:baseline;
+    justify-content:space-between;
+    gap:10px;
+    flex-wrap:wrap;
+    margin-bottom:4px;
+  }
+  .guide-algo-head h3{margin:0; font-size:1.08rem;}
+  .guide-algo h4{
+    margin:18px 0 8px;
+    font-size:.72rem;
+    text-transform:uppercase;
+    letter-spacing:.08em;
+    color:var(--text-faint);
+    font-family:"IBM Plex Mono",monospace;
+    font-weight:600;
+  }
+  .guide-algo h4 a{
+    text-transform:none;
+    letter-spacing:0;
+    font-weight:600;
+  }
+
+  .step-list, .narration-list{
+    margin:0;
+    padding-left:1.35em;
+    display:flex;
+    flex-direction:column;
+    gap:8px;
+  }
+  .step-list li, .narration-list li{
+    font-size:.9rem;
+    color:var(--text);
+    line-height:1.55;
+    padding-left:2px;
+  }
+  .step-list li::marker{
+    font-family:"IBM Plex Mono",monospace;
+    color:var(--accent);
+    font-weight:600;
+  }
+  .narration-list{
+    background:var(--surface-2);
+    border:1px solid var(--border-soft);
+    border-radius:8px;
+    padding:14px 16px 14px 2.1em;
+  }
+  .narration-list li{
+    font-size:.86rem;
+    color:var(--text-dim);
+  }
+  .narration-list li::marker{
+    font-family:"IBM Plex Mono",monospace;
+    color:var(--text-faint);
+  }
+  .narration-list strong{color:var(--text); font-weight:600;}
+
+  .guide-example-grid{margin:14px 0 16px;}
+
+  .guide-note{
+    margin:14px 0 0;
+    color:var(--text-faint);
+    font-size:.82rem;
+    font-style:italic;
+  }
+
+  .guide-checklist-card{margin-top:22px;}
+  .guide-checklist-card h4{
+    margin:0 0 12px;
+    font-size:.95rem;
+    text-transform:none;
+    letter-spacing:0;
+    font-family:"IBM Plex Sans",sans-serif;
+    color:var(--text);
+    font-weight:600;
+  }
+  .guide-checklist-card .step-list li{font-size:.92rem;}
+
   footer{
     grid-column:1/-1;
     margin-top:40px;
@@ -391,6 +538,19 @@
     color:var(--text-faint);
     font-size:.8rem;
     font-family:"IBM Plex Mono",monospace;
+  }
+
+  /* Mobile overrides — placed last so they win the cascade at equal specificity */
+  @media (max-width:860px){
+    nav.sidebar{
+      position:static;
+      flex-direction:row;
+      flex-wrap:wrap;
+      gap:8px;
+    }
+    nav.sidebar .nav-heading{display:none;}
+    nav.sidebar .nav-link{padding:6px 10px;}
+    nav.sidebar .nav-range{display:none;}
   }
 </style>
 
@@ -410,11 +570,186 @@
   </header>
 
   <nav class="sidebar">
+    <a href="#como-conferir" class="nav-link nav-link-guide"><span class="nav-name">Como conferir</span></a>
     <p class="nav-heading">Algoritmos</p>
     <a href="#fcfs" class="nav-link"><span class="nav-name">FCFS</span><span class="nav-range">1, 2, 3, 4</span></a><a href="#sjf" class="nav-link"><span class="nav-name">SJF</span><span class="nav-range">5, 6, 7, 8</span></a><a href="#srtf" class="nav-link"><span class="nav-name">SRTF</span><span class="nav-range">9, 10, 11, 12</span></a><a href="#prio-np" class="nav-link"><span class="nav-name">Prioridade não preemptiva</span><span class="nav-range">13, 14</span></a><a href="#prio-p" class="nav-link"><span class="nav-name">Prioridade preemptiva</span><span class="nav-range">15, 16</span></a><a href="#rr" class="nav-link"><span class="nav-name">Round Robin</span><span class="nav-range">17, 18, 19, 20</span></a>
   </nav>
 
   <main>
+    
+<section class="algo-section guide-section" id="como-conferir">
+  <div class="algo-head">
+    <h2>Como conferir suas respostas</h2>
+    <p class="algo-full">Guia de verificação &mdash; refaça cada exercício na mão e compare</p>
+    <p class="algo-rule">Duas fórmulas valem para <strong>todo</strong> algoritmo, sempre &mdash; é a primeira coisa a conferir em qualquer linha de qualquer tabela.</p>
+  </div>
+
+  <div class="formula-row">
+    <div class="formula-card">
+      <span class="formula-name">Turnaround (TAT)</span>
+      <span class="formula-expr mono">TAT = Conclusão &minus; Chegada</span>
+    </div>
+    <div class="formula-card">
+      <span class="formula-name">Espera (WT)</span>
+      <span class="formula-expr mono">WT = TAT &minus; Burst</span>
+    </div>
+    <div class="formula-card formula-card-wide">
+      <span class="formula-name">Checagem rápida do exercício inteiro</span>
+      <span class="formula-expr mono">&Sigma; bursts + tempo ocioso = conclusão do último processo</span>
+    </div>
+  </div>
+  <p class="guide-lede">Se essa última conta não bater, tem erro em algum lugar do diagrama &mdash; foi assim que cada um dos 20 exercícios desta página foi validado antes de publicar.</p>
+
+  <h3 class="guide-subheading">Receita de simulação, algoritmo por algoritmo</h3>
+  <div class="guide-algo-list">
+    
+<div class="guide-algo" id="conferir-fcfs">
+  <div class="guide-algo-head">
+    <h3>FCFS</h3>
+    <span class="algo-badge">First-Come, First-Served</span>
+  </div>
+  <p class="algo-rule">Executa os processos estritamente na ordem de chegada; não há preempção — quem começa, termina.</p>
+
+  <h4>Como simular na mão</h4>
+  <ol class="step-list"><li>Ordene os processos por chegada (empate&nbsp;&rarr; ordem de PID: P1 antes de P2, antes de P3...).</li><li>Para cada processo, nessa ordem: <strong>início</strong> = o maior valor entre "fim do processo anterior" e "chegada dele mesmo". <strong>Fim</strong> = início + burst.</li><li>Repita até o último processo da fila.</li></ol>
+
+  <h4>Exemplo comentado &mdash; <a href="#ex1">Exercício 1</a></h4>
+  <div class="card-grid guide-example-grid">
+    <div class="col-input">
+      <table class="data-table"><thead><tr><th>Processo</th><th>Chegada</th><th>Burst</th></tr></thead><tbody><tr><td class="proc-cell proc-p1">P1</td><td>0</td><td>4</td></tr><tr><td class="proc-cell proc-p2">P2</td><td>1</td><td>3</td></tr><tr><td class="proc-cell proc-p3">P3</td><td>2</td><td>2</td></tr><tr><td class="proc-cell proc-p4">P4</td><td>4</td><td>1</td></tr></tbody></table>
+    </div>
+    <div class="col-gantt">
+      <div class="gantt-scroll"><div class="gantt" style="min-width:260px"><div class="gantt-bars"><div class="seg proc-p1" style="flex:0 0 104px" title="P1 0–4"><span class="seg-label">P1</span></div><div class="seg proc-p2" style="flex:0 0 78px" title="P2 4–7"><span class="seg-label">P2</span></div><div class="seg proc-p3" style="flex:0 0 52px" title="P3 7–9"><span class="seg-label">P3</span></div><div class="seg proc-p4" style="flex:0 0 26px" title="P4 9–10"><span class="seg-label">P4</span></div></div><div class="gantt-ticks"><div class="tick" style="flex:0 0 104px">0</div><div class="tick" style="flex:0 0 78px">4</div><div class="tick" style="flex:0 0 52px">7</div><div class="tick" style="flex:0 0 26px">9</div><div class="tick tick-end">10</div></div></div></div>
+    </div>
+  </div>
+  <ol class="narration-list mono"><li>P1 não espera ninguém: começa em <strong>0</strong>, termina em 0+4 = <strong>4</strong>.</li><li>P2 chegou em 1, mas a CPU só libera em 4 &rarr; começa em max(4,1)=4, termina em 4+3 = <strong>7</strong>.</li><li>P3 chegou em 2, CPU libera em 7 &rarr; começa em max(7,2)=7, termina em 7+2 = <strong>9</strong>.</li><li>P4 chegou em 4, CPU libera em 9 &rarr; começa em max(9,4)=9, termina em 9+1 = <strong>10</strong>.</li><li>Confira: soma dos bursts 4+3+2+1 = 10 = conclusão do último processo (P4). ✓</li></ol>
+  
+</div>
+
+<div class="guide-algo" id="conferir-sjf">
+  <div class="guide-algo-head">
+    <h3>SJF</h3>
+    <span class="algo-badge">Shortest Job First (não preemptivo)</span>
+  </div>
+  <p class="algo-rule">Ao liberar a CPU, escolhe entre os processos já chegados aquele com o menor burst; uma vez iniciado, roda até o fim.</p>
+
+  <h4>Como simular na mão</h4>
+  <ol class="step-list"><li>Sempre que a CPU fica livre, liste todos os processos que <strong>já chegaram</strong> e ainda não rodaram.</li><li>Escolha o de <strong>menor burst</strong> entre eles (empate&nbsp;&rarr; chegada mais antiga, depois PID).</li><li>Rode esse processo até o fim &mdash; sem interrupção, mesmo que chegue algo menor depois &mdash; e repita.</li></ol>
+
+  <h4>Exemplo comentado &mdash; <a href="#ex6">Exercício 6</a></h4>
+  <div class="card-grid guide-example-grid">
+    <div class="col-input">
+      <table class="data-table"><thead><tr><th>Processo</th><th>Chegada</th><th>Burst</th></tr></thead><tbody><tr><td class="proc-cell proc-p1">P1</td><td>0</td><td>4</td></tr><tr><td class="proc-cell proc-p2">P2</td><td>1</td><td>6</td></tr><tr><td class="proc-cell proc-p3">P3</td><td>2</td><td>2</td></tr><tr><td class="proc-cell proc-p4">P4</td><td>3</td><td>1</td></tr><tr><td class="proc-cell proc-p5">P5</td><td>4</td><td>3</td></tr></tbody></table>
+    </div>
+    <div class="col-gantt">
+      <div class="gantt-scroll"><div class="gantt" style="min-width:416px"><div class="gantt-bars"><div class="seg proc-p1" style="flex:0 0 104px" title="P1 0–4"><span class="seg-label">P1</span></div><div class="seg proc-p4" style="flex:0 0 26px" title="P4 4–5"><span class="seg-label">P4</span></div><div class="seg proc-p3" style="flex:0 0 52px" title="P3 5–7"><span class="seg-label">P3</span></div><div class="seg proc-p5" style="flex:0 0 78px" title="P5 7–10"><span class="seg-label">P5</span></div><div class="seg proc-p2" style="flex:0 0 156px" title="P2 10–16"><span class="seg-label">P2</span></div></div><div class="gantt-ticks"><div class="tick" style="flex:0 0 104px">0</div><div class="tick" style="flex:0 0 26px">4</div><div class="tick" style="flex:0 0 52px">5</div><div class="tick" style="flex:0 0 78px">7</div><div class="tick" style="flex:0 0 156px">10</div><div class="tick tick-end">16</div></div></div></div>
+    </div>
+  </div>
+  <ol class="narration-list mono"><li>t=0: só P1(4) chegou &rarr; roda P1 &rarr; termina em <strong>4</strong>.</li><li>t=4: já chegaram P2(6), P3(2), P4(1), P5(3) &rarr; o menor é P4(1) &rarr; roda &rarr; termina em <strong>5</strong>.</li><li>t=5: restam P2(6), P3(2), P5(3) &rarr; o menor é P3(2) &rarr; termina em <strong>7</strong>.</li><li>t=7: restam P2(6), P5(3) &rarr; o menor é P5(3) &rarr; termina em <strong>10</strong>.</li><li>t=10: só resta P2(6) &rarr; termina em <strong>16</strong>.</li><li>Repare: em t=4 já tinham chegado 4 processos &mdash; por isso P4 (burst 1) fura a fila e roda antes de P2, que chegou muito antes mas tem burst maior.</li></ol>
+  
+</div>
+
+<div class="guide-algo" id="conferir-srtf">
+  <div class="guide-algo-head">
+    <h3>SRTF</h3>
+    <span class="algo-badge">Shortest Remaining Time First</span>
+  </div>
+  <p class="algo-rule">Versão preemptiva do SJF: a cada nova chegada, a CPU é realocada para quem tiver o menor tempo restante.</p>
+
+  <h4>Como simular na mão</h4>
+  <ol class="step-list"><li>Guarde o <strong>tempo restante</strong> de cada processo que já começou a rodar (burst &minus; quanto já rodou).</li><li>Toda vez que <strong>alguém chega</strong>, compare o restante do recém-chegado com o restante de quem está rodando agora.</li><li>Quem tiver <strong>menor restante</strong> roda; empate&nbsp;&rarr; mantém quem já estava rodando; se ainda empatar, chegada mais antiga, depois PID.</li><li>Repita a comparação a cada nova chegada, ou quando o processo atual terminar.</li></ol>
+
+  <h4>Exemplo comentado &mdash; <a href="#ex9">Exercício 9</a></h4>
+  <div class="card-grid guide-example-grid">
+    <div class="col-input">
+      <table class="data-table"><thead><tr><th>Processo</th><th>Chegada</th><th>Burst</th></tr></thead><tbody><tr><td class="proc-cell proc-p1">P1</td><td>0</td><td>8</td></tr><tr><td class="proc-cell proc-p2">P2</td><td>1</td><td>4</td></tr><tr><td class="proc-cell proc-p3">P3</td><td>2</td><td>2</td></tr><tr><td class="proc-cell proc-p4">P4</td><td>5</td><td>1</td></tr></tbody></table>
+    </div>
+    <div class="col-gantt">
+      <div class="gantt-scroll"><div class="gantt" style="min-width:390px"><div class="gantt-bars"><div class="seg proc-p1" style="flex:0 0 26px" title="P1 0–1"><span class="seg-label">P1</span></div><div class="seg proc-p2" style="flex:0 0 26px" title="P2 1–2"><span class="seg-label">P2</span></div><div class="seg proc-p3" style="flex:0 0 52px" title="P3 2–4"><span class="seg-label">P3</span></div><div class="seg proc-p2" style="flex:0 0 26px" title="P2 4–5"><span class="seg-label">P2</span></div><div class="seg proc-p4" style="flex:0 0 26px" title="P4 5–6"><span class="seg-label">P4</span></div><div class="seg proc-p2" style="flex:0 0 52px" title="P2 6–8"><span class="seg-label">P2</span></div><div class="seg proc-p1" style="flex:0 0 182px" title="P1 8–15"><span class="seg-label">P1</span></div></div><div class="gantt-ticks"><div class="tick" style="flex:0 0 26px">0</div><div class="tick" style="flex:0 0 26px">1</div><div class="tick" style="flex:0 0 52px">2</div><div class="tick" style="flex:0 0 26px">4</div><div class="tick" style="flex:0 0 26px">5</div><div class="tick" style="flex:0 0 52px">6</div><div class="tick" style="flex:0 0 182px">8</div><div class="tick tick-end">15</div></div></div></div>
+    </div>
+  </div>
+  <ol class="narration-list mono"><li>[0,1): só P1 existe &rarr; roda, restante cai pra 7.</li><li>t=1: chega P2 (restante 4). Comparo P1(7) x P2(4) &rarr; P2 é menor &rarr; <strong>toma a CPU</strong>.</li><li>t=2: chega P3 (restante 2). Comparo P1(7), P2(3), P3(2) &rarr; P3 é menor &rarr; <strong>toma a CPU</strong>.</li><li>[2,4): P3 roda os 2 que faltam e <strong>termina em 4</strong> (ninguém chega nesse meio tempo).</li><li>t=4: sobrou P1(7), P2(3) &rarr; P2 é menor &rarr; volta a rodar.</li><li>t=5: chega P4 (restante 1). Comparo P1(7), P2(2), P4(1) &rarr; P4 é menor &rarr; <strong>toma a CPU</strong> e termina em 6 (só tinha 1 unidade).</li><li>t=6: sobra P1(7), P2(2) &rarr; P2 é menor &rarr; roda e termina em 8.</li><li>t=8: só resta P1(7) &rarr; roda sozinho até <strong>15</strong>.</li></ol>
+  <p class="guide-note">Esse é o mais fácil de errar: o restante precisa ser recalculado toda vez que alguém chega, não só quando alguém termina.</p>
+</div>
+
+<div class="guide-algo" id="conferir-prio-np">
+  <div class="guide-algo-head">
+    <h3>Prioridade não preemptiva</h3>
+    <span class="algo-badge">Priority Scheduling (não preemptivo)</span>
+  </div>
+  <p class="algo-rule">Ao liberar a CPU, escolhe o processo de maior prioridade (menor número) entre os já chegados; não interrompe quem está executando.</p>
+
+  <h4>Como simular na mão</h4>
+  <ol class="step-list"><li>É a mesma receita do SJF não preemptivo &mdash; só que em vez de "menor burst" você escolhe "<strong>menor número de prioridade</strong>" (número menor = prioridade maior).</li><li>Empate&nbsp;&rarr; chegada mais antiga, depois PID.</li></ol>
+
+  <h4>Exemplo comentado &mdash; <a href="#ex13">Exercício 13</a></h4>
+  <div class="card-grid guide-example-grid">
+    <div class="col-input">
+      <table class="data-table"><thead><tr><th>Processo</th><th>Chegada</th><th>Burst</th><th>Prioridade</th></tr></thead><tbody><tr><td class="proc-cell proc-p1">P1</td><td>0</td><td>4</td><td>3</td></tr><tr><td class="proc-cell proc-p2">P2</td><td>0</td><td>3</td><td>1</td></tr><tr><td class="proc-cell proc-p3">P3</td><td>0</td><td>2</td><td>4</td></tr><tr><td class="proc-cell proc-p4">P4</td><td>0</td><td>5</td><td>2</td></tr><tr><td class="proc-cell proc-p5">P5</td><td>0</td><td>1</td><td>2</td></tr></tbody></table>
+    </div>
+    <div class="col-gantt">
+      <div class="gantt-scroll"><div class="gantt" style="min-width:390px"><div class="gantt-bars"><div class="seg proc-p2" style="flex:0 0 78px" title="P2 0–3"><span class="seg-label">P2</span></div><div class="seg proc-p4" style="flex:0 0 130px" title="P4 3–8"><span class="seg-label">P4</span></div><div class="seg proc-p5" style="flex:0 0 26px" title="P5 8–9"><span class="seg-label">P5</span></div><div class="seg proc-p1" style="flex:0 0 104px" title="P1 9–13"><span class="seg-label">P1</span></div><div class="seg proc-p3" style="flex:0 0 52px" title="P3 13–15"><span class="seg-label">P3</span></div></div><div class="gantt-ticks"><div class="tick" style="flex:0 0 78px">0</div><div class="tick" style="flex:0 0 130px">3</div><div class="tick" style="flex:0 0 26px">8</div><div class="tick" style="flex:0 0 104px">9</div><div class="tick" style="flex:0 0 52px">13</div><div class="tick tick-end">15</div></div></div></div>
+    </div>
+  </div>
+  <ol class="narration-list mono"><li>Todos chegam em t=0, então é só ordenar direto por prioridade: P2(pr1) &rarr; P4(pr2) &rarr; P5(pr2, empata com P4 mas tem PID maior, fica depois) &rarr; P1(pr3) &rarr; P3(pr4).</li><li>P2: 0 &rarr; <strong>3</strong>. P4: 3 &rarr; <strong>8</strong>. P5: 8 &rarr; <strong>9</strong>. P1: 9 &rarr; <strong>13</strong>. P3: 13 &rarr; <strong>15</strong>.</li></ol>
+  
+</div>
+
+<div class="guide-algo" id="conferir-prio-p">
+  <div class="guide-algo-head">
+    <h3>Prioridade preemptiva</h3>
+    <span class="algo-badge">Priority Scheduling (preemptivo)</span>
+  </div>
+  <p class="algo-rule">Um processo recém-chegado com prioridade estritamente maior interrompe imediatamente a execução; prioridades iguais não preemptam.</p>
+
+  <h4>Como simular na mão</h4>
+  <ol class="step-list"><li>É a mesma receita da SRTF &mdash; só que a comparação a cada chegada é por "<strong>número de prioridade</strong>" em vez de "tempo restante".</li><li>Um recém-chegado com prioridade <strong>estritamente melhor</strong> (número menor) interrompe a CPU na hora.</li><li>Prioridade <strong>igual nunca interrompe</strong> quem já está rodando.</li></ol>
+
+  <h4>Exemplo comentado &mdash; <a href="#ex15">Exercício 15</a></h4>
+  <div class="card-grid guide-example-grid">
+    <div class="col-input">
+      <table class="data-table"><thead><tr><th>Processo</th><th>Chegada</th><th>Burst</th><th>Prioridade</th></tr></thead><tbody><tr><td class="proc-cell proc-p1">P1</td><td>0</td><td>7</td><td>4</td></tr><tr><td class="proc-cell proc-p2">P2</td><td>2</td><td>4</td><td>2</td></tr><tr><td class="proc-cell proc-p3">P3</td><td>3</td><td>2</td><td>1</td></tr><tr><td class="proc-cell proc-p4">P4</td><td>5</td><td>3</td><td>2</td></tr><tr><td class="proc-cell proc-p5">P5</td><td>6</td><td>1</td><td>3</td></tr></tbody></table>
+    </div>
+    <div class="col-gantt">
+      <div class="gantt-scroll"><div class="gantt" style="min-width:442px"><div class="gantt-bars"><div class="seg proc-p1" style="flex:0 0 52px" title="P1 0–2"><span class="seg-label">P1</span></div><div class="seg proc-p2" style="flex:0 0 26px" title="P2 2–3"><span class="seg-label">P2</span></div><div class="seg proc-p3" style="flex:0 0 52px" title="P3 3–5"><span class="seg-label">P3</span></div><div class="seg proc-p2" style="flex:0 0 78px" title="P2 5–8"><span class="seg-label">P2</span></div><div class="seg proc-p4" style="flex:0 0 78px" title="P4 8–11"><span class="seg-label">P4</span></div><div class="seg proc-p5" style="flex:0 0 26px" title="P5 11–12"><span class="seg-label">P5</span></div><div class="seg proc-p1" style="flex:0 0 130px" title="P1 12–17"><span class="seg-label">P1</span></div></div><div class="gantt-ticks"><div class="tick" style="flex:0 0 52px">0</div><div class="tick" style="flex:0 0 26px">2</div><div class="tick" style="flex:0 0 52px">3</div><div class="tick" style="flex:0 0 78px">5</div><div class="tick" style="flex:0 0 78px">8</div><div class="tick" style="flex:0 0 26px">11</div><div class="tick" style="flex:0 0 130px">12</div><div class="tick tick-end">17</div></div></div></div>
+    </div>
+  </div>
+  <ol class="narration-list mono"><li>[0,2): só P1(pr4) existe &rarr; roda.</li><li>t=2: chega P2(pr2). pr2 &lt; pr4 &rarr; <strong>preempta</strong>, P2 assume.</li><li>t=3: chega P3(pr1). pr1 &lt; pr2 &rarr; <strong>preempta de novo</strong>, P3 assume. Ele termina em 5 sem ser interrompido (ninguém teve prioridade melhor que 1 nesse meio tempo).</li><li>t=5: chega P4(pr2). Prontos agora: P1(pr4), P2(pr2, faltam 3), P4(pr2) &rarr; empate entre P2 e P4 &rarr; desempate por chegada mais antiga &rarr; <strong>P2 continua</strong> (chegou em 2, antes de P4).</li><li>t=6: chega P5(pr3). pr3 não é melhor que pr2 &rarr; <strong>não preempta</strong>, P2 continua.</li><li>P2 termina em 8; só aí a CPU escolhe entre P1(pr4), P4(pr2), P5(pr3) &rarr; P4 vence.</li></ol>
+  
+</div>
+
+<div class="guide-algo" id="conferir-rr">
+  <div class="guide-algo-head">
+    <h3>Round Robin</h3>
+    <span class="algo-badge">Round Robin</span>
+  </div>
+  <p class="algo-rule">Cada processo recebe no máximo um quantum por vez, em fila circular; se não concluir, volta para o fim da fila.</p>
+
+  <h4>Como simular na mão</h4>
+  <ol class="step-list"><li>Mantenha uma <strong>fila escrita</strong> com os processos prontos, na ordem de chegada.</li><li>Tire o da frente da fila, rode por min(quantum, tempo restante dele).</li><li>Durante essa execução, qualquer chegada nova entra no <strong>fim da fila</strong>, na ordem em que chega.</li><li>No instante exato em que o quantum termina: se alguém chegou <strong>nesse mesmo instante</strong>, ele entra na fila <strong>antes</strong> do processo que acabou de ser interrompido.</li><li>Se o processo que rodou ainda não terminou, ele volta para o fim da fila (depois das chegadas do passo anterior). Repita até a fila esvaziar.</li></ol>
+
+  <h4>Exemplo comentado &mdash; <a href="#ex18">Exercício 18</a></h4>
+  <div class="card-grid guide-example-grid">
+    <div class="col-input">
+      <table class="data-table"><thead><tr><th>Processo</th><th>Chegada</th><th>Burst</th></tr></thead><tbody><tr><td class="proc-cell proc-p1">P1</td><td>0</td><td>7</td></tr><tr><td class="proc-cell proc-p2">P2</td><td>1</td><td>5</td></tr><tr><td class="proc-cell proc-p3">P3</td><td>2</td><td>2</td></tr><tr><td class="proc-cell proc-p4">P4</td><td>4</td><td>4</td></tr><tr><td class="proc-cell proc-p5">P5</td><td>6</td><td>1</td></tr></tbody></table>
+    </div>
+    <div class="col-gantt">
+      <div class="gantt-scroll"><div class="gantt" style="min-width:494px"><div class="gantt-bars"><div class="seg proc-p1" style="flex:0 0 78px" title="P1 0–3"><span class="seg-label">P1</span></div><div class="seg proc-p2" style="flex:0 0 78px" title="P2 3–6"><span class="seg-label">P2</span></div><div class="seg proc-p3" style="flex:0 0 52px" title="P3 6–8"><span class="seg-label">P3</span></div><div class="seg proc-p1" style="flex:0 0 78px" title="P1 8–11"><span class="seg-label">P1</span></div><div class="seg proc-p4" style="flex:0 0 78px" title="P4 11–14"><span class="seg-label">P4</span></div><div class="seg proc-p5" style="flex:0 0 26px" title="P5 14–15"><span class="seg-label">P5</span></div><div class="seg proc-p2" style="flex:0 0 52px" title="P2 15–17"><span class="seg-label">P2</span></div><div class="seg proc-p1" style="flex:0 0 26px" title="P1 17–18"><span class="seg-label">P1</span></div><div class="seg proc-p4" style="flex:0 0 26px" title="P4 18–19"><span class="seg-label">P4</span></div></div><div class="gantt-ticks"><div class="tick" style="flex:0 0 78px">0</div><div class="tick" style="flex:0 0 78px">3</div><div class="tick" style="flex:0 0 52px">6</div><div class="tick" style="flex:0 0 78px">8</div><div class="tick" style="flex:0 0 78px">11</div><div class="tick" style="flex:0 0 26px">14</div><div class="tick" style="flex:0 0 52px">15</div><div class="tick" style="flex:0 0 26px">17</div><div class="tick" style="flex:0 0 26px">18</div><div class="tick tick-end">19</div></div></div></div>
+    </div>
+  </div>
+  <ol class="narration-list mono"><li>No intervalo [3,6) roda P2. Durante esse intervalo chega P4 em t=4 &rarr; fila vira [P3, P1, P4].</li><li>Só que em <strong>t=6, exatamente quando o quantum de P2 acaba</strong>, chega P5. Pela regra do passo 4: P5 entra na fila <strong>antes</strong> de recolocar P2.</li><li>Fila final naquele instante: [P3, P1, P4, <strong>P5</strong>, <strong>P2</strong>] &mdash; repare que P5 fura na frente de P2, mesmo P2 tendo sido interrompido primeiro.</li></ol>
+  <p class="guide-note">Esse detalhe — uma chegada caindo exatamente em cima de um múltiplo do quantum — é o que mais costuma sair errado em Round Robin. Vale conferir com atenção sempre que um tempo de chegada bater com um múltiplo do quantum.</p>
+</div>
+
+  </div>
+
+  <div class="card guide-checklist-card">
+    <h4>Checklist rápido para cada exercício</h4>
+    <ol class="step-list"><li><strong>Confira a entrada</strong>: os números de chegada, burst e prioridade que você usou batem com a tabela do enunciado?</li><li><strong>Refaça a simulação</strong> seguindo a receita do algoritmo certo, acima.</li><li><strong>Confira TAT e WT</strong> linha por linha, com as duas fórmulas universais.</li><li><strong>Confira a soma</strong>: bursts somados (+ tempo ocioso, se houver) = conclusão do último processo.</li><li><strong>Compare com o diagrama de Gantt</strong> desta página &mdash; se a ordem e os tempos de início/fim das barras baterem com o que você desenhou, está certo.</li></ol>
+    <p class="guide-note">Se em algum exercício específico a sua simulação der um resultado diferente do desta página, refaça a comparação passo a passo pela receita acima até achar exatamente onde os caminhos divergem.</p>
+  </div>
+</section>
+
     
 <section class="algo-section" id="fcfs">
   <div class="algo-head">
